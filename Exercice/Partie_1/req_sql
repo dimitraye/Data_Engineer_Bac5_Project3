@@ -1,0 +1,73 @@
+-- =====================================
+-- Table : Regions_Departements
+-- =====================================
+/*CREATE TABLE IF NOT EXISTS Regions_Departements (
+    codreg      INTEGER     NOT NULL,
+    reg_nom     TEXT(50)    NOT NULL,
+    coddep      INTEGER     NOT NULL,
+    dep_nom     TEXT(50)    NOT NULL,
+    regrgp_nom  TEXT(50),
+    PRIMARY KEY (codreg, coddep)
+);*/
+
+----------------------------------------------------------------------------------------------------
+-- =====================================
+-- Table : Communes
+-- =====================================
+/*CREATE TABLE IF NOT EXISTS Communes (
+    id_commune  TEXT(5)     PRIMARY KEY,  -- concaténation coddep + codcom
+    nom_commune TEXT(50)    NOT NULL,
+    coddep      INTEGER     NOT NULL,
+    codreg      INTEGER     NOT NULL,
+    FOREIGN KEY (coddep, codreg) REFERENCES Regions_Departements(coddep, codreg)
+);*/
+----------------------------------------------------------------------------------------------------
+
+-- =====================================
+-- Table : Valeurs_Foncieres
+-- =====================================
+/*CREATE TABLE IF NOT EXISTS Valeurs_Foncieres (
+    reference_document        TEXT(30)    PRIMARY KEY,
+    code_service_ch           TEXT(2)     NOT NULL,
+    date_mutation             TEXT(10)    NOT NULL, -- format YYYY-MM-DD
+    valeur_fonciere           REAL        NOT NULL,
+    type_local                TEXT(50)    NOT NULL,
+    surface_reelle_bati       REAL,
+    nombre_pieces_principales INTEGER,
+    id_commune                TEXT(5)     NOT NULL,
+    FOREIGN KEY (id_commune) REFERENCES Communes(id_commune)
+);*/
+
+
+----------------------------------------------------------------------------------------------------
+
+-- Région + département
+/*INSERT INTO Regions_Departements (codreg, reg_nom, coddep, dep_nom, regrgp_nom)
+VALUES (84, 'Occitanie', 34, 'Hérault', 'Sud-Ouest');*/
+
+
+-- Commune
+/*INSERT INTO Communes (id_commune, nom_commune, coddep, codreg)
+VALUES ('34172', 'Montpellier', 34, 84);*/
+
+
+-- Vente
+/*INSERT INTO Valeurs_Foncieres (reference_document, code_service_ch, date_mutation, valeur_fonciere, type_local, surface_reelle_bati, nombre_pieces_principales, id_commune)
+VALUES ('DOC12345', '34', '2025-03-15', 250000, 'Appartement', 75.0, 3, '34172');*/
+
+----------------------------------------------------------------------------------------------------
+/*SELECT * FROM Communes;
+SELECT * FROM Regions_Departements;
+SELECT * FROM Valeurs_Foncieres;*/
+
+
+--------------------------------------------------------------
+
+
+SELECT r.reg_nom, COUNT(*) AS nb_ventes
+FROM Valeurs_Foncieres v
+JOIN Communes c ON v.id_commune = c.id_commune
+JOIN Regions_Departements r ON c.coddep = r.coddep AND c.codreg = r.codreg
+WHERE v.type_local = 'Appartement'
+  AND v.date_mutation BETWEEN '2025-01-01' AND '2025-06-30'
+GROUP BY r.reg_nom;

@@ -1,0 +1,200 @@
+Exercice partie 1 - Comprenez des données et créez un schéma relationnel
+
+Qu’allez-vous faire et comment ?
+
+Barre
+
+ 
+
+Tout au long de cet exercice en 3 parties, vous serez Data Engineer chez Laplace Immo, un réseau national d’agences immobilières. Cette entreprise accorde une importance particulière à l’utilisation des données afin de se démarquer de la concurrence. 
+
+ 
+
+Vous serez en charge d'un nouveau projet dans lequel vous allez collecter l'ensemble des transactions immobilières en France. Cela permettra entre autres de suivre l'évolution du prix au mètre carré et d'identifier les régions où le marché est le plus porteur. Vous utiliserez ensuite cette base pour analyser le marché et répondre aux besoins de votre entreprise.
+
+ 
+
+L’agence souhaite faire un premier test sous forme d’un Proof Of Concept (POC). Un POC est une version simple du projet, visant à prouver sa faisabilité et sa viabilité avant de procéder à une mise en œuvre complète. 
+
+À l’issue des 3 parties de cet exercice, vous aurez réalisé deux livrables : 
+
+    Un dictionnaire des données complété au format tableur 
+    Un support de présentation au format Gslides ou Power Point à l’aide d’un template que nous allons vous fournir contenant : 
+        le contexte du projet ;
+        la transformation des données ;
+        un extrait du dictionnaire des données ; 
+        le schéma relationnel normalisé ; 
+        une capture d’écran de la base de données avec les tables créées et les données chargées ;
+        le code SQL des requêtes et leurs résultats permettant de répondre aux besoins de l’agence (qui vous seront présentés à l’étape 2).
+
+ 
+Prêt à résoudre l’exercice ? 
+
+Barre
+
+ 
+
+Dans cette première partie, vous allez commencer par comprendre les données que vous allez utiliser. 
+
+ 
+
+A la fin de cette première partie, vous aurez réalisé :
+
+    le dictionnaire des données au format tableur ;
+    le schéma relationnel de votre future base de données, que vous devrez inclure dans votre support de présentation.
+
+Cette première partie est l’étape la plus importante de ce projet, car elle aura des répercussions jusqu’au SQL que vous allez écrire pour extraire vos données.
+
+Pour rappel, avant de commencer votre travail sur ce projet, nous vous conseillons de suivre attentivement le premier cours de modélisation des bases de données.
+
+ 
+
+Nous vous conseillons également de : 
+
+    lire l’ensemble du projet (les 3 parties de cet exercice) pour avoir une première vue d’ensemble du projet ;
+    prendre des notes sur ce que vous avez compris ou non du projet ;
+    réaliser une fiche de synthèse sur ce que vous avez retenu. Cela va vous permettre de renforcer vos connaissances ;
+    préparer une liste de questions pour votre session avec votre mentor.
+
+Pour ce faire, vous allez commencer par : 
+
+    comprendre les données qui sont à votre disposition ;
+    compléter le dictionnaire des données qui constitue votre premier livrable. 
+
+Cet exercice est entièrement guidé. 
+
+
+Vous pouvez suivre les étapes ci-dessous.
+
+ 
+
+Lancez-vous dans la première partie de l'exercice !
+
+ 
+Étapes
+
+
+Etape 1 : Comprennez les données
+
+Instructions
+
+Pour cette première étape, vous allez vous familiariser avec les données qui sont à votre disposition. 
+
+Il est particulièrement important de comprendre les types de données présentes car cela va définir les types de variables que vous allez utiliser dans votre base de données. 
+
+Par exemple : 
+
+    Si la colonne département est pour vous un nombre, alors vous ne pourrez charger que des nombres dans votre base de données. 
+    Cependant les départements corses s'écrivent souvent 2A et 2B. 
+    Si vous avez défini la colonne département comme un nombre alors toutes les lignes qui contiennent 2A et 2B seront exclues lors de l’importation de vos données.
+
+Prérequis 
+
+    Avoir suivi le cours sur la modélisation des bases de données.
+
+    Avoir téléchargé les données et le modèle de dictionnaire des données.
+
+Résultats attendus  
+
+    Une bonne compréhension des types de données présentes dans le fichier.
+
+    Un dictionnaire de données avec les données nécessaires conformément à la réglementation RGPD et respectant la 3ème forme normale.
+
+Recommandations  
+
+C’est particulièrement important de prendre du temps pour comprendre les données. Regardez dans chaque colonne les différentes données présentes pour être en mesure de les comprendre.
+
+    Pour chaque variable que vous souhaitez garder, il va falloir remplir les colonnes correspondantes avec : 
+        un code 
+        une signification
+        un type 
+        une longueur
+        une nature
+        une règle de gestion
+        une règle de calcul (si nécessaire)
+
+Outils 
+
+Pour consulter les données, utilisez soit :   
+
+    un tableur : Google Sheet ou Excel. Ce sont les solutions les plus simples.
+    un notebook Python si vous êtes à l’aise en programmation.
+
+Points de vigilance  
+
+La compréhension des données est un facteur clé de réussite pour ce projet. Cela va déterminer le degré de complexité du projet dans la création de la base de données, des fichiers à charger ou encore dans les requêtes à écrire.
+
+    Il est également important de bien comprendre les lois normales dans les bases de données. Ces lois nous obligent à faire des concessions dans les choix de notre base de données. 
+    Par exemple, vous souhaitez stocker cette adresse dans une base de données : “2 Cour de l'île Louviers, 75004 Paris”. Pour être conforme à la 1NF (première forme normale), il faut que les données soient atomiques (c'est-à-dire qu’elles soient indivisibles sans perdre leur sens). 
+    Nous aurons donc : 
+        Numéro : 2
+        Rue : Cour de l'île Louviers
+        Code postal : 75004
+        Ville : paris
+
+Nous ne pouvons pas découper la rue (même si elle est composée de plusieurs mots) sans perdre en cohérence dans nos données. L’adresse est donc atomique et conforme à la première forme normale. 
+
+Ressource
+
+    Améliorez votre modélisation grâce aux formes normales - Modélisez vos bases de données
+
+
+
+Etape 2 : Créez le schéma relationnel
+
+Instructions
+
+    Dans cette nouvelle étape, vous allez devoir réaliser le schéma de votre base de données. Le plus simple est de repartir du schéma relationnel existant mais si vous êtes à l’aise, nous vous conseillons de créer votre propre schéma. 
+
+    La finalité du projet que vous gérez pour Laplace Immo est d’arriver à répondre aux besoins en analyse des données de l’entreprise. Quand vous avez pris vos fonctions, vous avez assisté à une réunion au cours de laquelle les besoins en analyse vous ont été exprimés : consultez le compte-rendu de cette réunion. 
+
+Prérequis 
+
+    Avoir réalisé le dictionnaire des données.
+
+    Être capable d’expliquer la 3ème forme normale.
+
+    Avoir téléchargé l’ébauche du schéma relationnel (si nécessaire).
+
+Résultat attendu  
+
+    Le schéma relationnel mis à jour avec les informations supplémentaires (ou votre propre schéma réalisé sans l’aide de l’ébauche).
+
+Recommandations  
+
+    Utilisez l’ébauche du schéma comme base de départ.
+    Vous devez être en mesure de choisir les variables indispensables pour répondre à l’ensemble des besoins de votre entreprise. 
+        Par exemple, pour répondre au besoin 2 “Le nombre de ventes d’appartement par région pour le 1er semestre” vous aurez besoin : 
+            du nombre de biens vendus ;
+            de la variable Type de bien (pour avoir les appartements) ;
+            de la région ;
+            de la date de vente (pour avoir le 1er semestre).
+    Le choix de vos clés primaires et de vos clés étrangères devra être justifié en session bilan, ces notions étant fondamentales pour la cohérence de votre base de données. 
+    Toutes les données essentielles devront être présentes dans ce nouveau modèle.
+
+Outils 
+
+    Il existe plusieurs outils pour construire des schémas (SQL Power Architect, Draw.io ou Looping par), mais nous vous conseillons d’utiliser SQL Power Architect.
+    SQL Power Architect vous permet de modéliser votre base de données et de générer automatiquement  le code SQL associé afin de créer : 
+        les tables ; 
+        les colonnes ;
+        le paramétrage de votre base de données. 
+
+Points de vigilance  
+
+Parfois les clés de votre base de données peuvent être une concaténation c'est-à-dire une combinaison de plusieurs chaînes de caractères en une seule des différentes données. 
+
+    Dans le cas de ce projet, la clé id_codedep_codecommune “34172” est la concaténation de deux variables (Code département et Code commune). 
+    Par exemple, pour la commune de Montpellier, nous avons les informations suivantes :
+        Commune : Montpellier
+        Code Département : 34
+        Code commune : 172
+
+La clé 34172 est une clé unique dans la base de données, c’est pour cela que c’est une clé primaire.  
+
+Ressources 
+
+    SQL Power Architect
+    Fiche sur les MPD sur le site base-données.com
+
+
